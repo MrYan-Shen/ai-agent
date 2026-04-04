@@ -4,7 +4,16 @@ spring:
   ai:
     dashscope:
       api-key: ${AI_DASHSCOPE_API_KEY}
-
+    vectorstore:    # 自动 PgVector 整合
+      pgvector:
+        index-type: HNSW
+        dimensions: 1536
+        distance-type: COSINE_DISTANCE
+        max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
+  datasource:
+    url: jdbc:postgresql://rm-cn-im54q4vj20002j9o.rwlb.rds.aliyuncs.com:5432/ai-agent
+    username: hechang
+    password: Hc741001
 
 server:
   port: 8080
