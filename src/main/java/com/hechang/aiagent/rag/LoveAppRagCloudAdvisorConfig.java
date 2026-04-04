@@ -16,6 +16,7 @@ public class LoveAppRagCloudAdvisorConfig {
 
     @Value("${spring.ai.dashscope.api-key}")
     private String dashscopeApikey;
+
     final String KNOWLEDGE_INDEX = "恋爱大师";
 
     /**

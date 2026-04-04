@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 /**
- * 自定义基于 Token 的切词器
+ * 自定义基于 Token 的切词器 （不建议使用，更多的使用云平台上的智能分割的方式）
  */
 @Component
 class MyTokenTextSplitter {

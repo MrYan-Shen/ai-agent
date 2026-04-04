@@ -3,6 +3,8 @@ package com.hechang.aiagent.app;
 
 import com.hechang.aiagent.advisor.MyLoggerAdvisor;
 import com.hechang.aiagent.advisor.ReReadingAdvisor;
+import com.hechang.aiagent.rag.LoveAppRagCustomAdvisorFactory;
+import com.hechang.aiagent.rag.QueryRewriter;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
@@ -125,44 +127,43 @@ public class LoveApp {
     @Resource
     private VectorStore pgVectorVectorStore;
 
-//    @Resource
-//    private QueryRewriter queryRewriter;
-//
-//    /**
-//     * 和 RAG 知识库进行对话
-//     *
-//     * @param message
-//     * @param chatId
-//     * @return
-//     */
-//    public String doChatWithRag(String message, String chatId) {
-//        // 查询重写
-//        String rewrittenMessage = queryRewriter.doQueryRewrite(message);
-//        ChatResponse chatResponse = chatClient
-//                .prompt()
-//                // 使用改写后的查询
-//                .user(rewrittenMessage)
-//                .advisors(spec -> spec.param(ChatMemory.CONVERSATION_ID, chatId))
-//                // 开启日志，便于观察效果
-//                .advisors(new MyLoggerAdvisor())
-//                // 应用 RAG 知识库问答
+    @Resource
+    private QueryRewriter queryRewriter;
+
+    /**
+     * 和 RAG 知识库进行对话
+     * @param message: 用户输入
+     * @param chatId: 对话 ID
+     */
+    public String doChatWithRag(String message, String chatId) {
+        // 查询重写
+        String rewrittenMessage = queryRewriter.doQueryRewrite(message);
+
+        ChatResponse chatResponse = chatClient
+                .prompt()
+                // 使用改写后的查询
+                .user(rewrittenMessage)
+                .advisors(spec -> spec.param(ChatMemory.CONVERSATION_ID, chatId))
+                // 开启日志，便于观察效果
+                .advisors(new MyLoggerAdvisor())
+                // 应用 RAG 知识库问答
 //                .advisors(new QuestionAnswerAdvisor(loveAppVectorStore))
-//                // 应用 RAG 检索增强服务（基于云知识库服务）
-////                .advisors(loveAppRagCloudAdvisor)
-//                // 应用 RAG 检索增强服务（基于 PgVector 向量存储）
-////                .advisors(new QuestionAnswerAdvisor(pgVectorVectorStore))
-//                // 应用自定义的 RAG 检索增强服务（文档查询器 + 上下文增强器）
-////                .advisors(
-////                        LoveAppRagCustomAdvisorFactory.createLoveAppRagCustomAdvisor(
-////                                loveAppVectorStore, "单身"
-////                        )
-////                )
-//                .call()
-//                .chatResponse();
-//        String content = chatResponse.getResult().getOutput().getText();
-//        log.info("content: {}", content);
-//        return content;
-//    }
+                // 应用 RAG 检索增强服务（基于云知识库服务）
+//                .advisors(loveAppRagCloudAdvisor)
+                // 应用 RAG 检索增强服务（基于 PgVector 向量存储）
+//                .advisors(new QuestionAnswerAdvisor(pgVectorVectorStore))
+                // 应用自定义的 RAG 检索增强服务（文档查询器 + 上下文增强器）
+                .advisors(
+                        LoveAppRagCustomAdvisorFactory.createLoveAppRagCustomAdvisor(
+                                loveAppVectorStore, "单身"
+                        )
+                )
+                .call()
+                .chatResponse();
+        String content = chatResponse.getResult().getOutput().getText();
+        log.info("doChatWithRag content: {}", content);
+        return content;
+    }
 
 //    // AI 调用工具能力
 //    @Resource

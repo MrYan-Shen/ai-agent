@@ -19,6 +19,8 @@ public class LoveAppVectorStoreConfig {
     private LoveAppDocumentLoader loveAppDocumentLoader;
     @Resource
     private MyKeywordEnricher myKeywordEnricher;
+    @Resource
+    private MyTokenTextSplitter myTokenTextSplitter;
 
     @Bean
     VectorStore loveAppVectorStore(EmbeddingModel dashscopeEmbeddingModel) {
