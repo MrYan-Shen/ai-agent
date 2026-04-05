@@ -81,11 +81,9 @@ public class LoveApp {
     }
 
     /**
-     * AI 基础对话（支持多轮对话记忆，SSE 流式传输）
-     *
-     * @param message
-     * @param chatId
-     * @return
+     * AI 基础对话（支持多轮对话记忆，SSE 流式传输）*
+     * @param message: 用户输入
+     * @param chatId: 对话 ID
      */
     public Flux<String> doChatByStream(String message, String chatId) {
         return chatClient
@@ -124,8 +122,8 @@ public class LoveApp {
     @Resource
     private Advisor loveAppRagCloudAdvisor;
 
-    @Resource
-    private VectorStore pgVectorVectorStore;
+//    @Resource
+//    private VectorStore pgVectorVectorStore;
 
     @Resource
     private QueryRewriter queryRewriter;
@@ -165,31 +163,29 @@ public class LoveApp {
         return content;
     }
 
-//    // AI 调用工具能力
-//    @Resource
-//    private ToolCallback[] allTools;
-//
-//    /**
-//     * AI 恋爱报告功能（支持调用工具）
-//     *
-//     * @param message
-//     * @param chatId
-//     * @return
-//     */
-//    public String doChatWithTools(String message, String chatId) {
-//        ChatResponse chatResponse = chatClient
-//                .prompt()
-//                .user(message)
-//                .advisors(spec -> spec.param(ChatMemory.CONVERSATION_ID, chatId))
-//                // 开启日志，便于观察效果
-//                .advisors(new MyLoggerAdvisor())
-//                .toolCallbacks(allTools)
-//                .call()
-//                .chatResponse();
-//        String content = chatResponse.getResult().getOutput().getText();
-//        log.info("content: {}", content);
-//        return content;
-//    }
+    // AI 调用工具能力
+    @Resource
+    private ToolCallback[] allTools;
+
+    /**
+     * AI 恋爱报告功能（支持调用工具）
+     * @param message: 用户输入
+     * @param chatId: 对话 ID
+     */
+    public String doChatWithTools(String message, String chatId) {
+        ChatResponse chatResponse = chatClient
+                .prompt()
+                .user(message)
+                .advisors(spec -> spec.param(ChatMemory.CONVERSATION_ID, chatId))
+                // 开启日志，便于观察效果
+                .advisors(new MyLoggerAdvisor())
+                .toolCallbacks(allTools)
+                .call()
+                .chatResponse();
+        String content = chatResponse.getResult().getOutput().getText();
+        log.info("doChatWithTools content: {}", content);
+        return content;
+    }
 //
 //    // AI 调用 MCP 服务
 //

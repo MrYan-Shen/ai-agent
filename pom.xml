@@ -136,6 +136,7 @@
             <version>9.1.0</version>
             <type>pom</type>
         </dependency>
+        <!-- 字体库（可与itext-core配套使用） -->
         <!-- https://mvnrepository.com/artifact/com.itextpdf/font-asian -->
         <dependency>
             <groupId>com.itextpdf</groupId>
