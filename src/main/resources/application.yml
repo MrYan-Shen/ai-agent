@@ -42,9 +42,9 @@ springdoc:
   group-configs:
     - group: 'default'
       paths-to-match: '/**'
-      packages-to-scan: com.hechang.ai.agent.controller
+      packages-to-scan: com.hechang.aiagent.controller
 # knife4j ???????????????
-# knife4j??? http://localhost:8080/api/doc.html#/home
+# knife4j的地址 http://localhost:8127/api/doc.html#/home
 knife4j:
   enable: true
   setting:
