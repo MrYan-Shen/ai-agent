@@ -4,19 +4,31 @@ spring:
   ai:
     dashscope:
       api-key: ${AI_DASHSCOPE_API_KEY}
+      chat:
+        options:
+          model: qwen-max
+    mcp: # 配置本地的MCP
+      client:
+#        sse:    # 远程 sse 连接 MCP
+#          connections:
+#            server1: url:http://localhost:8127
+        stdio:  # 本地 stdio 模式连接 MCP
+          servers-configuration: classpath:mcp-servers.json
+        request-timeout: 60000  # 请求超时时间60s
     vectorstore:    # 自动 PgVector 整合
       pgvector:
         index-type: HNSW
         dimensions: 1536
         distance-type: COSINE_DISTANCE
         max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
+
   datasource:
     url: jdbc:postgresql://rm-cn-im54q4vj20002j9o.rwlb.rds.aliyuncs.com:5432/ai-agent
     username: hechang
     password: Hc741001
 
 server:
-  port: 8080
+  port: 8127
   servlet:
     context-path: /api  #?????????????/api??????????????404
 # springdoc-openapi ??????

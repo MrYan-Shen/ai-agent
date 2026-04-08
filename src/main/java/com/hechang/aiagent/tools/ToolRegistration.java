@@ -33,7 +33,8 @@ public class ToolRegistration {
                 new ResourceDownloadTool(),
                 new WebSearchTool(searchApiKey),
                 new TerminalOperationTool(),
-                new WebScrapingTool()
+                new WebScrapingTool(),
+                new TerminateTool()
         );
     }
 }
